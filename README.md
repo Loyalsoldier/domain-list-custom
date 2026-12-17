@@ -1,5 +1,10 @@
 # 简介
 
+> [!NOTE]
+> 以下简介已过时，本项目现已使用上游项目 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) 直接构建。本项目发布的 `geosite.dat` 和 `release` 分支内的文件**暂时**与上游项目的输出内容保持一致。
+>
+> 敬请期待本项目重构代码，并添加更多新功能。
+
 基于 [v2fly/domain-list-community#256](https://github.com/v2fly/domain-list-community/issues/256) 的提议，重构 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) 的构建流程，并添加新功能。
 
 ## 与官方版 `dlc.dat` 不同之处
