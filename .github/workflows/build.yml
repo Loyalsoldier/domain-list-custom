@@ -57,13 +57,14 @@ jobs:
 
       - name: Get dependencies and run
         run: |
-          go run ./ --outputdir=./publish --exportlists=apple,category-ads-all,cn,geolocation-\!cn,geolocation-cn,google,icloud,private,steam,tld-\!cn,tld-cn
+          go run ./ --outputname=geosite.dat --outputdir=./publish --exportlists=apple,category-ads-all,cn,geolocation-\!cn,geolocation-cn,google,icloud,private,steam,tld-\!cn,tld-cn
+          go run ./cmd/datdump/main.go --inputdata=./publish/geosite.dat --outputname=geosite.yml --outputdir=./publish --exportlists=_all_
 
       - name: Generate sha256 hashsum
         run: |
           cd publish || exit 1
-          mv dlc.dat geosite.dat
           sha256sum geosite.dat > geosite.dat.sha256sum
+          sha256sum geosite.yml > geosite.yml.sha256sum
 
       - name: Git push assets to "release" branch
         if: github.event_name != 'pull_request'
@@ -91,3 +92,5 @@ jobs:
           files: |
             ./publish/geosite.dat
             ./publish/geosite.dat.sha256sum
+            ./publish/geosite.yml
+            ./publish/geosite.yml.sha256sum
