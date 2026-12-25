@@ -66,6 +66,13 @@ jobs:
           sha256sum geosite.dat > geosite.dat.sha256sum
           sha256sum geosite.yml > geosite.yml.sha256sum
 
+      - name: Upload artifacts
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: output
+          path: ./publish/*
+
       - name: Git push assets to "release" branch
         if: github.event_name != 'pull_request'
         run: |
