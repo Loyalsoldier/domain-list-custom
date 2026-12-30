@@ -8,6 +8,9 @@ on:
       - master
     paths-ignore:
       - "**/README.md"
+defaults:
+  run:
+    shell: bash
 permissions:
   contents: write
 jobs:
@@ -30,14 +33,12 @@ jobs:
           fi
           echo "RELEASE_NAME=$upstreamLatestTag" >> $GITHUB_OUTPUT
           echo "TAG_NAME=$upstreamLatestTag" >> $GITHUB_OUTPUT
-        shell: bash
 
       - name: Show variables
         run: |
           echo "NeedToSync=${{ steps.check.outputs.NeedToSync }}"
           echo "RELEASE_NAME=${{ steps.check.outputs.RELEASE_NAME }}"
           echo "TAG_NAME=${{ steps.check.outputs.TAG_NAME }}"
-        shell: bash
 
   build:
     runs-on: ubuntu-latest
